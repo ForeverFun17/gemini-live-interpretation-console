@@ -129,6 +129,12 @@ npm run test:worker      # _worker.js 安全鉴权/限流/CMS/SSRF 验证
 
 ---
 
+## 社区与友链
+
+- [LINUX DO](https://linux.do/) — 新的理想型社区
+
+---
+
 ## 许可证
 
 本项目基于 **[MIT License](LICENSE)** 开源。
