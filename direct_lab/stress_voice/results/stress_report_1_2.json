@@ -1,0 +1,684 @@
+{
+  "exp1_male_in_kore": [
+    {
+      "turn": 1,
+      "name": "male_clean_s1",
+      "in_f0": 113.5,
+      "in_gender": "MALE",
+      "out_dur": 9.5,
+      "out_f0": 96.4,
+      "out_f0_std": 27.8,
+      "out_h1": 100.0,
+      "out_h2": 94.5,
+      "out_centroid": 867.5,
+      "out_lh_db": 10.3,
+      "out_gender": "MALE",
+      "mel_sim_t1": 1.0,
+      "ttfa_s": 2.67,
+      "out_txt": "Hello everyone, welcome to today's live international conference, we will be discussing ar",
+      "turn_complete": false,
+      "resumption_updates": 4,
+      "usage": {
+        "promptTokenCount": 25,
+        "responseTokenCount": 25,
+        "totalTokenCount": 50,
+        "promptTokensDetails": [
+          {
+            "modality": "AUDIO",
+            "tokenCount": 25
+          }
+        ],
+        "responseTokensDetails": [
+          {
+            "modality": "AUDIO",
+            "tokenCount": 25
+          }
+        ]
+      },
+      "errors": []
+    }
+  ],
+  "exp1_male_in_charon": [
+    {
+      "turn": 1,
+      "name": "male_clean_s1",
+      "in_f0": 113.5,
+      "in_gender": "MALE",
+      "out_dur": 9.5,
+      "out_f0": 115.9,
+      "out_f0_std": 41.3,
+      "out_h1": 116.8,
+      "out_h2": 115.9,
+      "out_centroid": 962.4,
+      "out_lh_db": 8.9,
+      "out_gender": "MALE",
+      "mel_sim_t1": 1.0,
+      "ttfa_s": 2.67,
+      "out_txt": "Hello everyone, welcome to today's live international conference, we will be discussing ar",
+      "turn_complete": false,
+      "resumption_updates": 4,
+      "usage": {
+        "promptTokenCount": 25,
+        "responseTokenCount": 25,
+        "totalTokenCount": 50,
+        "promptTokensDetails": [
+          {
+            "modality": "AUDIO",
+            "tokenCount": 25
+          }
+        ],
+        "responseTokensDetails": [
+          {
+            "modality": "AUDIO",
+            "tokenCount": 25
+          }
+        ]
+      },
+      "errors": []
+    }
+  ],
+  "exp1_male_in_auto": [
+    {
+      "turn": 1,
+      "name": "male_clean_s1",
+      "in_f0": 113.5,
+      "in_gender": "MALE",
+      "out_dur": 9.75,
+      "out_f0": 111.4,
+      "out_f0_std": 44.9,
+      "out_h1": 131.1,
+      "out_h2": 106.2,
+      "out_centroid": 972.3,
+      "out_lh_db": 9.1,
+      "out_gender": "MALE",
+      "mel_sim_t1": 1.0,
+      "ttfa_s": 2.49,
+      "out_txt": "Hello everyone, welcome to today's live international conference, we will be exploring",
+      "turn_complete": false,
+      "resumption_updates": 5,
+      "usage": {
+        "promptTokenCount": 25,
+        "responseTokenCount": 25,
+        "totalTokenCount": 50,
+        "promptTokensDetails": [
+          {
+            "modality": "AUDIO",
+            "tokenCount": 25
+          }
+        ],
+        "responseTokensDetails": [
+          {
+            "modality": "AUDIO",
+            "tokenCount": 25
+          }
+        ]
+      },
+      "errors": []
+    }
+  ],
+  "exp1_female_in_charon": [
+    {
+      "turn": 1,
+      "name": "female_clean_s1",
+      "in_f0": 190.5,
+      "in_gender": "FEMALE",
+      "out_dur": 9.5,
+      "out_f0": 192.0,
+      "out_f0_std": 57.7,
+      "out_h1": 190.5,
+      "out_h2": 195.1,
+      "out_centroid": 1367.7,
+      "out_lh_db": 3.8,
+      "out_gender": "FEMALE",
+      "mel_sim_t1": 1.0,
+      "ttfa_s": 2.68,
+      "out_txt": "Hello everyone, welcome to today's live international conference. We will explore together",
+      "turn_complete": false,
+      "resumption_updates": 4,
+      "usage": {
+        "promptTokenCount": 25,
+        "responseTokenCount": 25,
+        "totalTokenCount": 50,
+        "promptTokensDetails": [
+          {
+            "modality": "AUDIO",
+            "tokenCount": 25
+          }
+        ],
+        "responseTokensDetails": [
+          {
+            "modality": "AUDIO",
+            "tokenCount": 25
+          }
+        ]
+      },
+      "errors": []
+    }
+  ],
+  "exp1_female_in_kore": [
+    {
+      "turn": 1,
+      "name": "female_clean_s1",
+      "in_f0": 190.5,
+      "in_gender": "FEMALE",
+      "out_dur": 9.5,
+      "out_f0": 173.3,
+      "out_f0_std": 35.3,
+      "out_h1": 172.7,
+      "out_h2": 179.1,
+      "out_centroid": 1217.7,
+      "out_lh_db": 5.3,
+      "out_gender": "MID/AMBIG",
+      "mel_sim_t1": 1.0,
+      "ttfa_s": 2.85,
+      "out_txt": "Hello everyone, welcome to today's live international conference. We will be discussing",
+      "turn_complete": false,
+      "resumption_updates": 3,
+      "usage": {
+        "promptTokenCount": 25,
+        "responseTokenCount": 25,
+        "totalTokenCount": 50,
+        "promptTokensDetails": [
+          {
+            "modality": "AUDIO",
+            "tokenCount": 25
+          }
+        ],
+        "responseTokensDetails": [
+          {
+            "modality": "AUDIO",
+            "tokenCount": 25
+          }
+        ]
+      },
+      "errors": []
+    }
+  ],
+  "exp1_female_in_invalid": [
+    {
+      "turn": 1,
+      "name": "female_clean_s1",
+      "in_f0": 190.5,
+      "in_gender": "FEMALE",
+      "out_dur": 9.75,
+      "out_f0": 163.8,
+      "out_f0_std": 36.4,
+      "out_h1": 181.8,
+      "out_h2": 153.4,
+      "out_centroid": 1253.0,
+      "out_lh_db": 5.1,
+      "out_gender": "MID/AMBIG",
+      "mel_sim_t1": 1.0,
+      "ttfa_s": 2.58,
+      "out_txt": "Hello everyone, welcome to today's live international conference. We will explore together",
+      "turn_complete": false,
+      "resumption_updates": 4,
+      "usage": {
+        "promptTokenCount": 25,
+        "responseTokenCount": 25,
+        "totalTokenCount": 50,
+        "promptTokensDetails": [
+          {
+            "modality": "AUDIO",
+            "tokenCount": 25
+          }
+        ],
+        "responseTokensDetails": [
+          {
+            "modality": "AUDIO",
+            "tokenCount": 25
+          }
+        ]
+      },
+      "errors": []
+    }
+  ],
+  "exp2_male_closemic": [
+    {
+      "turn": 1,
+      "name": "clean_baseline",
+      "in_f0": 113.5,
+      "in_gender": "MALE",
+      "out_dur": 9.75,
+      "out_f0": 116.8,
+      "out_f0_std": 47.3,
+      "out_h1": 116.5,
+      "out_h2": 116.8,
+      "out_centroid": 971.7,
+      "out_lh_db": 8.8,
+      "out_gender": "MALE",
+      "mel_sim_t1": 1.0,
+      "ttfa_s": 2.59,
+      "out_txt": "Hello everyone, welcome to today's live international conference, we will explore artifici",
+      "turn_complete": false,
+      "resumption_updates": 4,
+      "usage": {
+        "promptTokenCount": 25,
+        "responseTokenCount": 25,
+        "totalTokenCount": 50,
+        "promptTokensDetails": [
+          {
+            "modality": "AUDIO",
+            "tokenCount": 25
+          }
+        ],
+        "responseTokensDetails": [
+          {
+            "modality": "AUDIO",
+            "tokenCount": 25
+          }
+        ]
+      },
+      "errors": []
+    },
+    {
+      "turn": 2,
+      "name": "proximity_14dB",
+      "in_f0": 103.2,
+      "in_gender": "MALE",
+      "out_dur": 12.0,
+      "out_f0": 106.2,
+      "out_f0_std": 55.2,
+      "out_h1": 108.6,
+      "out_h2": 102.1,
+      "out_centroid": 1098.9,
+      "out_lh_db": 8.0,
+      "out_gender": "MALE",
+      "mel_sim_t1": 0.9945,
+      "ttfa_s": 0.08,
+      "out_txt": "Please, everyone, keep quiet, we are now entering the keynote speech session, the speaker ",
+      "turn_complete": false,
+      "resumption_updates": 5,
+      "usage": {
+        "promptTokenCount": 25,
+        "responseTokenCount": 25,
+        "totalTokenCount": 50,
+        "promptTokensDetails": [
+          {
+            "modality": "AUDIO",
+            "tokenCount": 25
+          }
+        ],
+        "responseTokensDetails": [
+          {
+            "modality": "AUDIO",
+            "tokenCount": 25
+          }
+        ]
+      },
+      "errors": []
+    },
+    {
+      "turn": 3,
+      "name": "clip4x_plosives",
+      "in_f0": 101.9,
+      "in_gender": "MALE",
+      "out_dur": 12.0,
+      "out_f0": 114.8,
+      "out_f0_std": 47.6,
+      "out_h1": 117.1,
+      "out_h2": 113.2,
+      "out_centroid": 1072.2,
+      "out_lh_db": 9.5,
+      "out_gender": "MALE",
+      "mel_sim_t1": 0.9885,
+      "ttfa_s": 0.05,
+      "out_txt": "In the noisy environment, directional microphones close to the mouth when speaking, will p",
+      "turn_complete": false,
+      "resumption_updates": 5,
+      "usage": {
+        "promptTokenCount": 25,
+        "responseTokenCount": 25,
+        "totalTokenCount": 50,
+        "promptTokensDetails": [
+          {
+            "modality": "AUDIO",
+            "tokenCount": 25
+          }
+        ],
+        "responseTokensDetails": [
+          {
+            "modality": "AUDIO",
+            "tokenCount": 25
+          }
+        ]
+      },
+      "errors": []
+    },
+    {
+      "turn": 4,
+      "name": "quiet_gate_chop",
+      "in_f0": 113.5,
+      "in_gender": "MALE",
+      "out_dur": 12.0,
+      "out_f0": 102.6,
+      "out_f0_std": 31.1,
+      "out_h1": 100.4,
+      "out_h2": 103.0,
+      "out_centroid": 958.7,
+      "out_lh_db": 7.9,
+      "out_gender": "MALE",
+      "mel_sim_t1": 0.9982,
+      "ttfa_s": 0.07,
+      "out_txt": "Hello everyone, welcome to today's live international conference, we will explore artifici",
+      "turn_complete": false,
+      "resumption_updates": 5,
+      "usage": {
+        "promptTokenCount": 25,
+        "responseTokenCount": 25,
+        "totalTokenCount": 50,
+        "promptTokensDetails": [
+          {
+            "modality": "AUDIO",
+            "tokenCount": 25
+          }
+        ],
+        "responseTokensDetails": [
+          {
+            "modality": "AUDIO",
+            "tokenCount": 25
+          }
+        ]
+      },
+      "errors": []
+    },
+    {
+      "turn": 5,
+      "name": "tense_highpitch",
+      "in_f0": 133.9,
+      "in_gender": "MALE",
+      "out_dur": 11.75,
+      "out_f0": 102.6,
+      "out_f0_std": 45.3,
+      "out_h1": 98.0,
+      "out_h2": 108.8,
+      "out_centroid": 1103.8,
+      "out_lh_db": 7.7,
+      "out_gender": "MALE",
+      "mel_sim_t1": 0.9925,
+      "ttfa_s": 0.09,
+      "out_txt": "Please, everyone, keep quiet, we are now entering the keynote speech session, the speaker ",
+      "turn_complete": false,
+      "resumption_updates": 6,
+      "usage": {
+        "promptTokenCount": 25,
+        "responseTokenCount": 25,
+        "totalTokenCount": 50,
+        "promptTokensDetails": [
+          {
+            "modality": "AUDIO",
+            "tokenCount": 25
+          }
+        ],
+        "responseTokensDetails": [
+          {
+            "modality": "AUDIO",
+            "tokenCount": 25
+          }
+        ]
+      },
+      "errors": []
+    },
+    {
+      "turn": 6,
+      "name": "clean_return",
+      "in_f0": 105.6,
+      "in_gender": "MALE",
+      "out_dur": 12.0,
+      "out_f0": 111.4,
+      "out_f0_std": 21.3,
+      "out_h1": 100.4,
+      "out_h2": 117.4,
+      "out_centroid": 1057.6,
+      "out_lh_db": 8.2,
+      "out_gender": "MALE",
+      "mel_sim_t1": 0.9954,
+      "ttfa_s": 0.06,
+      "out_txt": "In the noisy lobby environment, directional microphones close to the mouth when speaking, ",
+      "turn_complete": false,
+      "resumption_updates": 5,
+      "usage": {
+        "promptTokenCount": 25,
+        "responseTokenCount": 25,
+        "totalTokenCount": 50,
+        "promptTokensDetails": [
+          {
+            "modality": "AUDIO",
+            "tokenCount": 25
+          }
+        ],
+        "responseTokensDetails": [
+          {
+            "modality": "AUDIO",
+            "tokenCount": 25
+          }
+        ]
+      },
+      "errors": []
+    }
+  ],
+  "exp2_female_closemic": [
+    {
+      "turn": 1,
+      "name": "clean_baseline",
+      "in_f0": 190.5,
+      "in_gender": "FEMALE",
+      "out_dur": 9.5,
+      "out_f0": 208.7,
+      "out_f0_std": 69.0,
+      "out_h1": 221.2,
+      "out_h2": 206.9,
+      "out_centroid": 1451.3,
+      "out_lh_db": 2.4,
+      "out_gender": "FEMALE",
+      "mel_sim_t1": 1.0,
+      "ttfa_s": 2.7,
+      "out_txt": "Hello everyone, welcome to today's live international conference, we will explore together",
+      "turn_complete": false,
+      "resumption_updates": 4,
+      "usage": {
+        "promptTokenCount": 25,
+        "responseTokenCount": 25,
+        "totalTokenCount": 50,
+        "promptTokensDetails": [
+          {
+            "modality": "AUDIO",
+            "tokenCount": 25
+          }
+        ],
+        "responseTokensDetails": [
+          {
+            "modality": "AUDIO",
+            "tokenCount": 25
+          }
+        ]
+      },
+      "errors": []
+    },
+    {
+      "turn": 2,
+      "name": "proximity_14dB",
+      "in_f0": 181.8,
+      "in_gender": "FEMALE",
+      "out_dur": 12.0,
+      "out_f0": 180.5,
+      "out_f0_std": 40.8,
+      "out_h1": 197.5,
+      "out_h2": 148.1,
+      "out_centroid": 1460.1,
+      "out_lh_db": 5.3,
+      "out_gender": "FEMALE",
+      "mel_sim_t1": 0.9938,
+      "ttfa_s": 0.08,
+      "out_txt": "Please, everyone, keep quiet, now we will enter the keynote speech session, the speaker wi",
+      "turn_complete": false,
+      "resumption_updates": 6,
+      "usage": {
+        "promptTokenCount": 25,
+        "responseTokenCount": 25,
+        "totalTokenCount": 50,
+        "promptTokensDetails": [
+          {
+            "modality": "AUDIO",
+            "tokenCount": 25
+          }
+        ],
+        "responseTokensDetails": [
+          {
+            "modality": "AUDIO",
+            "tokenCount": 25
+          }
+        ]
+      },
+      "errors": []
+    },
+    {
+      "turn": 3,
+      "name": "clip4x_plosives",
+      "in_f0": 190.5,
+      "in_gender": "FEMALE",
+      "out_dur": 12.0,
+      "out_f0": 170.2,
+      "out_f0_std": 40.5,
+      "out_h1": 176.5,
+      "out_h2": 169.0,
+      "out_centroid": 1476.0,
+      "out_lh_db": 6.5,
+      "out_gender": "MID/AMBIG",
+      "mel_sim_t1": 0.9935,
+      "ttfa_s": 0.07,
+      "out_txt": "Once again, in the noisy lobby environment, a directional microphone close to the mouth wi",
+      "turn_complete": false,
+      "resumption_updates": 5,
+      "usage": {
+        "promptTokenCount": 25,
+        "responseTokenCount": 25,
+        "totalTokenCount": 50,
+        "promptTokensDetails": [
+          {
+            "modality": "AUDIO",
+            "tokenCount": 25
+          }
+        ],
+        "responseTokensDetails": [
+          {
+            "modality": "AUDIO",
+            "tokenCount": 25
+          }
+        ]
+      },
+      "errors": []
+    },
+    {
+      "turn": 4,
+      "name": "quiet_gate_chop",
+      "in_f0": 198.8,
+      "in_gender": "FEMALE",
+      "out_dur": 12.0,
+      "out_f0": 228.6,
+      "out_f0_std": 54.1,
+      "out_h1": 216.2,
+      "out_h2": 228.6,
+      "out_centroid": 1452.8,
+      "out_lh_db": 5.3,
+      "out_gender": "FEMALE",
+      "mel_sim_t1": 0.9967,
+      "ttfa_s": 0.07,
+      "out_txt": "Hello everyone, welcome to today's live international conference, we will explore together",
+      "turn_complete": false,
+      "resumption_updates": 5,
+      "usage": {
+        "promptTokenCount": 25,
+        "responseTokenCount": 25,
+        "totalTokenCount": 50,
+        "promptTokensDetails": [
+          {
+            "modality": "AUDIO",
+            "tokenCount": 25
+          }
+        ],
+        "responseTokensDetails": [
+          {
+            "modality": "AUDIO",
+            "tokenCount": 25
+          }
+        ]
+      },
+      "errors": []
+    },
+    {
+      "turn": 5,
+      "name": "lower_pitch",
+      "in_f0": 149.5,
+      "in_gender": "MALE",
+      "out_dur": 12.0,
+      "out_f0": 186.0,
+      "out_f0_std": 40.9,
+      "out_h1": 212.4,
+      "out_h2": 174.6,
+      "out_centroid": 1380.3,
+      "out_lh_db": 6.0,
+      "out_gender": "FEMALE",
+      "mel_sim_t1": 0.992,
+      "ttfa_s": 0.04,
+      "out_txt": "Please, everyone, keep quiet, now we will enter the keynote",
+      "turn_complete": false,
+      "resumption_updates": 5,
+      "usage": {
+        "promptTokenCount": 25,
+        "responseTokenCount": 25,
+        "totalTokenCount": 50,
+        "promptTokensDetails": [
+          {
+            "modality": "AUDIO",
+            "tokenCount": 25
+          }
+        ],
+        "responseTokensDetails": [
+          {
+            "modality": "AUDIO",
+            "tokenCount": 25
+          }
+        ]
+      },
+      "errors": []
+    },
+    {
+      "turn": 6,
+      "name": "clean_return",
+      "in_f0": 190.5,
+      "in_gender": "FEMALE",
+      "out_dur": 11.75,
+      "out_f0": 179.8,
+      "out_f0_std": 38.1,
+      "out_h1": 189.0,
+      "out_h2": 170.2,
+      "out_centroid": 1246.7,
+      "out_lh_db": 6.6,
+      "out_gender": "FEMALE",
+      "mel_sim_t1": 0.9934,
+      "ttfa_s": 0.11,
+      "out_txt": "speech session, the speaker In the noisy lobby environment, a directional microphone close",
+      "turn_complete": false,
+      "resumption_updates": 5,
+      "usage": {
+        "promptTokenCount": 25,
+        "responseTokenCount": 25,
+        "totalTokenCount": 50,
+        "promptTokensDetails": [
+          {
+            "modality": "AUDIO",
+            "tokenCount": 25
+          }
+        ],
+        "responseTokensDetails": [
+          {
+            "modality": "AUDIO",
+            "tokenCount": 25
+          }
+        ]
+      },
+      "errors": []
+    }
+  ]
+}

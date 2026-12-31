@@ -1,0 +1,1436 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>系统与界面配置 · 同声传译控台</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .admin-main {
+      max-width: 1120px;
+    }
+    .cms-hero-card {
+      background: var(--card);
+      border: 1px solid var(--line-strong);
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin: 16px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .cms-hero-title {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--fg);
+      margin: 0 0 6px;
+    }
+    .cms-hero-desc {
+      font-size: 13px;
+      color: var(--sec);
+      line-height: 20px;
+      margin: 0;
+      max-width: 640px;
+    }
+    .cms-hero-btn {
+      background: var(--fg);
+      color: var(--bg-deep);
+      border: 1px solid var(--fg);
+      border-radius: 8px;
+      height: 40px;
+      padding: 0 18px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex: none;
+    }
+    .cms-hero-btn:hover {
+      background: #ddd5c7;
+      border-color: #ddd5c7;
+    }
+
+    .admin-tabs {
+      display: inline-flex;
+      gap: 4px;
+      background: var(--bg-deep);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      margin-bottom: 16px;
+      max-width: 100%;
+      flex-wrap: wrap;
+    }
+    .admin-tab-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--sec);
+      height: 32px;
+      padding: 0 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 500;
+      font-size: 13px;
+    }
+    .admin-tab-btn.active {
+      background: var(--raised);
+      color: var(--fg);
+      border-color: var(--line);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .setup-banner {
+      background: rgba(224, 130, 36, 0.08);
+      border: 1px solid rgba(224, 130, 36, 0.32);
+      color: var(--fg);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 12px;
+      line-height: 18px;
+      margin-bottom: 12px;
+    }
+
+    .input-with-action {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .input-with-action input {
+      flex: 1 1 auto;
+    }
+    .inline-action-btn {
+      flex: none;
+      height: 32px;
+      padding: 0 10px;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .proxy-test-status {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      margin-top: 2px;
+      min-height: 16px;
+      color: var(--dim);
+    }
+    .proxy-test-status.ok { color: var(--ok); }
+    .proxy-test-status.err { color: var(--err); }
+
+    .clear-key-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: -2px 0 12px;
+    }
+
+    /* 引擎与模型热更新配置区 */
+    .model-config-box {
+      background: var(--bg-deep);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px;
+      margin: 12px 0 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .model-config-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--line);
+    }
+    .model-config-title {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--fg);
+    }
+    .model-config-box .row {
+      margin-bottom: 0;
+    }
+    .model-custom-input {
+      margin-top: 6px;
+      font-family: var(--font-mono);
+    }
+    .model-active-hint {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      line-height: 16px;
+      color: var(--dim);
+      word-break: break-all;
+    }
+
+    /* CMS 模块网格 */
+    .cms-module-group {
+      background: var(--bg-deep);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .cms-module-header {
+      font-weight: 500;
+      font-size: 13px;
+      color: var(--fg);
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--line);
+    }
+    .cms-table-head {
+      display: grid;
+      grid-template-columns: 164px minmax(0, 1fr) minmax(0, 1fr) 140px;
+      gap: 12px;
+      font-size: 11px;
+      color: var(--dim);
+      padding-bottom: 6px;
+    }
+    .cms-item-row {
+      display: grid;
+      grid-template-columns: 164px minmax(0, 1fr) minmax(0, 1fr) 140px;
+      gap: 12px;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .cms-item-row:last-child {
+      border-bottom: none;
+    }
+    .cms-mobile-label {
+      display: none;
+      font-size: 11px;
+      color: var(--dim);
+      margin-bottom: 4px;
+    }
+    .cms-item-key {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--dim);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .cms-field-input,
+    .cms-icon-select {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      height: 32px;
+      padding: 0 10px;
+      color: var(--fg);
+      font-size: 12px;
+      width: 100%;
+    }
+    .cms-field-input:focus,
+    .cms-icon-select:focus {
+      border-color: var(--acc);
+      outline: none;
+    }
+
+    /* 固定右上角 Toast 通知 (长页编辑时始终可见) */
+    #adminToast {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 99999;
+      max-width: min(380px, calc(100vw - 32px));
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 18px;
+      background: var(--card);
+      color: var(--fg);
+      border: 1px solid var(--line-strong);
+      opacity: 0;
+      transform: translateY(-8px);
+      pointer-events: none;
+      transition: opacity 180ms var(--ease), transform 180ms var(--ease);
+    }
+    #adminToast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    #adminToast.ok {
+      border-color: rgba(76, 195, 138, 0.45);
+      color: var(--ok);
+    }
+    #adminToast.err {
+      border-color: rgba(229, 72, 77, 0.5);
+      color: #ffb8ba;
+    }
+
+    @media (max-width: 760px) {
+      .cms-table-head {
+        display: none;
+      }
+      .cms-item-row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        padding: 12px 0;
+      }
+      .cms-mobile-label {
+        display: block;
+      }
+      .input-with-action {
+        flex-wrap: wrap;
+      }
+      .inline-action-btn {
+        height: 40px;
+      }
+      .proxy-route-main {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+      .route-row-actions {
+        width: 100%;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="adminToast" role="status" aria-live="polite"></div>
+
+  <main class="admin-main">
+    <header>
+      <h1>系统与界面配置</h1>
+      <a href="index.html" class="small-btn" style="text-decoration:none;">返回同传控台</a>
+    </header>
+
+    <!-- 登录认证 / 首次初始化卡片 -->
+    <section class="card" id="loginCard" style="max-width:560px; margin-top:20px;">
+      <form id="loginForm" novalidate>
+        <div id="setupBanner" class="setup-banner" hidden>
+          首次初始化：请先在此设置至少 6 位的管理密码，然后在下方填写 API 密钥/反代地址并点击「保存服务端参数」。
+        </div>
+        <p id="hint" style="margin:0 0 12px; font-size:13px; color:var(--sec);" hidden></p>
+        <div class="row">
+          <label for="pwd" id="pwdLabel">管理密码</label>
+          <div class="input-with-action">
+            <input id="pwd" type="password" autocomplete="current-password" placeholder="输入管理密码" />
+            <button type="button" id="togglePwdBtn" class="small-btn inline-action-btn" aria-label="显示或隐藏密码">显示</button>
+          </div>
+        </div>
+        <div style="margin-top:14px;">
+          <button id="loadBtn" type="submit" class="primary">验证并读取配置</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- 已登录控制面板 -->
+    <div id="mainPanel" hidden>
+      <!-- 原位可视化编辑入口 (首次初始化完成前隐藏，避免误点触发未初始化报错) -->
+      <section id="visualCmsHero" class="cms-hero-card">
+        <div>
+          <div class="cms-hero-title">前台原位可视化编辑模式</div>
+          <p class="cms-hero-desc">
+            直接在前台界面中点选任意标题、按钮、说明文案、输入框占位提示或线性图标进行原位修改与实时预览，保存后同步至云端 KV。
+          </p>
+        </div>
+        <button id="launchVisualCmsBtn" class="cms-hero-btn" type="button">
+          打开前台原位编辑器
+        </button>
+      </section>
+
+      <!-- 选项卡切换 -->
+      <div id="adminTabs" class="admin-tabs">
+        <button type="button" id="tabServerBtn" class="admin-tab-btn active">服务端参数 (API 密钥 / 反代 / 访问码)</button>
+        <button type="button" id="tabUiCmsBtn" class="admin-tab-btn">UI 文案与图标字典 (Headless CMS)</button>
+      </div>
+
+      <!-- 选项卡 1: 服务端参数 -->
+      <section id="serverSettingsCard" class="card" style="max-width:780px;">
+        <div class="row">
+          <label for="key">Gemini API 密钥</label>
+          <div class="input-with-action">
+            <input id="key" type="password" autocomplete="off" placeholder="留空则保持原密钥不变" />
+            <button type="button" id="toggleKeyBtn" class="small-btn inline-action-btn" aria-label="显示或隐藏 API 密钥">显示</button>
+          </div>
+        </div>
+        <div class="clear-key-row">
+          <span class="hint-text" id="keyMasked"></span>
+          <label class="check-label" style="flex:none; font-size:11px; color:var(--sec);">
+            <input id="clearKeyCheck" type="checkbox" />
+            <span>清空已存密钥</span>
+          </label>
+        </div>
+
+        <div class="row">
+          <label for="code">前台访问码 (强烈建议配置)</label>
+          <input id="code" type="text" autocomplete="off" placeholder="设置后译员凭此访问码获取服务端密钥与加密托管的反代线路" />
+        </div>
+        <div class="row-hint">
+          安全加固策略：已存服务端 API 密钥时需设置前台访问码，否则前台匿名请求将被拒绝以防盗刷。
+        </div>
+
+        <div class="row">
+          <div class="proxy-routes-header">
+            <label>反向代理线路池 (最多 12 条)</label>
+            <div class="proxy-routes-actions">
+              <button type="button" id="addProxyRouteBtn" class="small-btn">+ 添加线路</button>
+              <button type="button" id="testAllRoutesBtn" class="small-btn">一键全部测速</button>
+            </div>
+          </div>
+          <div id="proxyRoutesList" class="proxy-routes-list"></div>
+        </div>
+        <div class="row-hint">
+          前台公开界面仅展示自定义线路名称，彻底隐藏真实反代地址；支持译员在前台按最低延迟自动择优或开启双线并行热备。
+        </div>
+
+        <div class="row">
+          <label for="lang">默认目标语种</label>
+          <select id="lang">
+            <option value="en">English (英语)</option>
+            <option value="zh-CN">中文 (普通话 Mandarin)</option>
+            <option value="zh-TW">中文 (繁体中文 Traditional)</option>
+            <option value="yue">中文 (粤语 Cantonese · 廣東話)</option>
+            <option value="ja">日本語 (日语)</option>
+            <option value="ko">한국어 (韩语)</option>
+            <option value="es">Español (西班牙语)</option>
+            <option value="fr">Français (法语)</option>
+            <option value="de">Deutsch (德语)</option>
+            <option value="ru">Русский (俄语)</option>
+            <option value="pt">Português (葡萄牙语)</option>
+            <option value="it">Italiano (意大利语)</option>
+            <option value="ar">العربية (阿拉伯语)</option>
+            <option value="af">Afrikaans (南非荷兰语)</option>
+            <option value="ak">Akan (阿肯语)</option>
+            <option value="sq">Albanian (阿尔巴尼亚语)</option>
+            <option value="am">Amharic (阿姆哈拉语)</option>
+            <option value="hy">Armenian (亚美尼亚语)</option>
+            <option value="az">Azerbaijani (阿塞拜疆语)</option>
+            <option value="eu">Basque (巴斯克语)</option>
+            <option value="be">Belarusian (白俄罗斯语)</option>
+            <option value="bn">Bengali (孟加拉语)</option>
+            <option value="bs">Bosnian (波斯尼亚语)</option>
+            <option value="bg">Bulgarian (保加利亚语)</option>
+            <option value="my">Burmese (缅甸语)</option>
+            <option value="ca">Catalan (加泰罗尼亚语)</option>
+            <option value="hr">Croatian (克罗地亚语)</option>
+            <option value="cs">Czech (捷克语)</option>
+            <option value="da">Danish (丹麦语)</option>
+            <option value="nl">Dutch (荷兰语)</option>
+            <option value="et">Estonian (爱沙尼亚语)</option>
+            <option value="fil">Filipino / Tagalog (菲律宾语)</option>
+            <option value="fi">Finnish (芬兰语)</option>
+            <option value="gl">Galician (加利西亚语)</option>
+            <option value="ka">Georgian (格鲁吉亚语)</option>
+            <option value="el">Greek (希腊语)</option>
+            <option value="gu">Gujarati (古吉拉特语)</option>
+            <option value="ha">Hausa (豪萨语)</option>
+            <option value="he">Hebrew (希伯来语)</option>
+            <option value="hi">Hindi (印地语)</option>
+            <option value="hu">Hungarian (匈牙利语)</option>
+            <option value="is">Icelandic (冰岛语)</option>
+            <option value="ig">Igbo (伊博语)</option>
+            <option value="id">Indonesian (印尼语)</option>
+            <option value="ga">Irish (爱尔兰语)</option>
+            <option value="jv">Javanese (爪哇语)</option>
+            <option value="kn">Kannada (卡纳达语)</option>
+            <option value="kk">Kazakh (哈萨克语)</option>
+            <option value="km">Khmer (高棉语)</option>
+            <option value="rw">Kinyarwanda (卢旺达语)</option>
+            <option value="lo">Lao (老挝语)</option>
+            <option value="lv">Latvian (拉脱维亚语)</option>
+            <option value="lt">Lithuanian (立陶宛语)</option>
+            <option value="mk">Macedonian (马其顿语)</option>
+            <option value="ms">Malay (马来语)</option>
+            <option value="ml">Malayalam (马拉雅拉姆语)</option>
+            <option value="mt">Maltese (马耳他语)</option>
+            <option value="mr">Marathi (马拉地语)</option>
+            <option value="mn">Mongolian (蒙古语)</option>
+            <option value="ne">Nepali (尼泊尔语)</option>
+            <option value="no">Norwegian (挪威语)</option>
+            <option value="fa">Persian (波斯语)</option>
+            <option value="pl">Polish (波兰语)</option>
+            <option value="pa">Punjabi (旁遮普语)</option>
+            <option value="ro">Romanian (罗马尼亚语)</option>
+            <option value="sr">Serbian (塞尔维亚语)</option>
+            <option value="sd">Sindhi (信德语)</option>
+            <option value="si">Sinhala (僧伽罗语)</option>
+            <option value="sk">Slovak (斯洛伐克语)</option>
+            <option value="sl">Slovenian (斯洛文尼亚语)</option>
+            <option value="so">Somali (索马里语)</option>
+            <option value="su">Sundanese (巽他语)</option>
+            <option value="sw">Swahili (斯瓦希里语)</option>
+            <option value="sv">Swedish (瑞典语)</option>
+            <option value="ta">Tamil (泰米尔语)</option>
+            <option value="te">Telugu (泰卢固语)</option>
+            <option value="th">Thai (泰语)</option>
+            <option value="tr">Turkish (土耳其语)</option>
+            <option value="uk">Ukrainian (乌克兰语)</option>
+            <option value="ur">Urdu (乌尔都语)</option>
+            <option value="uz">Uzbek (乌兹别克语)</option>
+            <option value="vi">Vietnamese (越南语)</option>
+            <option value="cy">Welsh (威尔士语)</option>
+            <option value="yo">Yoruba (约鲁巴语)</option>
+            <option value="zu">Zulu (祖鲁语)</option>
+          </select>
+        </div>
+
+        <!-- 同传模型热更新配置 -->
+        <div class="model-config-box">
+          <div class="model-config-header">
+            <span class="model-config-title">同传模型配置 (热更新无需重部署)</span>
+            <button type="button" id="resetModelBtn" class="small-btn">恢复 Gemini 4 默认</button>
+          </div>
+
+          <div class="row">
+            <label for="translateModelPreset">同传模型 (Live Translate Model)</label>
+            <select id="translateModelPreset">
+              <option value="models/gemini-4-live-translate">Gemini 4 Live Translate · 默认推荐 (models/gemini-4-live-translate)</option>
+              <option value="models/gemini-3.5-live-translate-preview">Gemini 3.5 Live Translate Preview · 上一代兼容 (models/gemini-3.5-live-translate-preview)</option>
+              <option value="__custom__">自定义模型 ID…</option>
+            </select>
+            <input id="translateModelCustom" class="model-custom-input" type="text" autocomplete="off" spellcheck="false" placeholder="输入自定义模型 ID，例如 models/gemini-4-live-translate" hidden />
+            <div id="translateModelHint" class="model-active-hint"></div>
+          </div>
+
+          <div class="hint-text">
+            保存后实时写入云端 KV，前台刷新或新建会话立即生效；支持填写官方最新 Live Translate 模型 ID（自动补全 models/ 前缀）。
+          </div>
+        </div>
+
+        <div style="margin-top:16px;">
+          <button type="button" id="saveServerBtn" class="primary">保存服务端参数</button>
+        </div>
+      </section>
+
+      <!-- 选项卡 2: 全局 UI 文案与图标配置清单 -->
+      <section id="uiCmsCard" class="card" hidden>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:8px;">
+          <div style="font-size:13px; color:var(--sec);">
+            按页面模块分组管理中英文文案、占位提示词及线性图标标识
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" id="exportUiBtn" class="small-btn">导出 JSON</button>
+            <button type="button" id="importUiBtn" class="small-btn">导入 JSON</button>
+            <button type="button" id="resetUiBtn" class="small-btn" style="color:var(--err);">恢复默认</button>
+            <input id="importUiFileInput" type="file" accept=".json" style="display:none;" />
+          </div>
+        </div>
+
+        <div id="cmsModulesContainer"></div>
+
+        <div style="margin-top:20px;">
+          <button type="button" id="saveUiCmsBtn" class="primary">
+            保存 UI 配置到云端 KV
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <p id="msg" class="msg" role="alert" aria-live="polite" style="margin-top:16px;"></p>
+  </main>
+
+  <script src="ui-cms.js"></script>
+  <script>
+    const $ = (i) => document.getElementById(i);
+    let needsSetup = false;
+    let verifiedPassword = '';
+    let toastTimer = null;
+
+    const hdr = () => ({
+      'x-admin-password': needsSetup ? '' : verifiedPassword,
+      'content-type': 'application/json',
+    });
+
+    const say = (t, ok = false) => {
+      const msgEl = $('msg');
+      msgEl.className = ok ? 'msg ok' : 'msg';
+      msgEl.textContent = t || '';
+
+      if (t) {
+        const toast = $('adminToast');
+        toast.className = ok ? 'ok show' : 'err show';
+        toast.textContent = t;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 4000);
+      }
+    };
+
+    function bindPasswordToggle(inputId, btnId) {
+      const input = $(inputId);
+      const btn = $(btnId);
+      if (!input || !btn) return;
+      btn.onclick = () => {
+        const isPwd = input.type === 'password';
+        input.type = isPwd ? 'text' : 'password';
+        btn.textContent = isPwd ? '隐藏' : '显示';
+      };
+    }
+    bindPasswordToggle('pwd', 'togglePwdBtn');
+    bindPasswordToggle('key', 'toggleKeyBtn');
+
+    function setSetupUiState(isSetup) {
+      needsSetup = isSetup;
+      $('setupBanner').hidden = !isSetup;
+      $('visualCmsHero').hidden = isSetup;
+      $('adminTabs').hidden = isSetup;
+      if (isSetup) {
+        $('pwdLabel').textContent = '设置管理密码';
+        $('pwd').placeholder = '首次使用请设置管理密码 (至少 6 位)';
+        $('loadBtn').hidden = true;
+        $('mainPanel').hidden = false;
+        $('serverSettingsCard').hidden = false;
+        $('uiCmsCard').hidden = true;
+      } else {
+        $('pwdLabel').textContent = '管理密码';
+        $('pwd').placeholder = '输入管理密码';
+        $('loadBtn').hidden = false;
+      }
+    }
+
+    const MAX_PROXY_ROUTES = 12;
+
+    function generateRouteId() {
+      const rand = Math.random().toString(36).slice(2, 7);
+      return `rt_${Date.now().toString(36)}_${rand}`.slice(0, 32);
+    }
+
+    function normalizeProbeUrl(raw) {
+      let u = String(raw || '').trim()
+        .replace(/^wss:\/\//i, 'https://')
+        .replace(/^ws:\/\//i, 'http://')
+        .replace(/\/ws(\/.*)?$/i, '')
+        .replace(/\/+$/, '');
+      if (u && !/^https?:\/\//i.test(u)) u = 'https://' + u;
+      return u;
+    }
+
+    function normalizeSaveRouteUrl(raw) {
+      let u = String(raw || '').trim().replace(/\/+$/, '');
+      if (!u) return '';
+      if (!/^(https?|wss?):\/\//i.test(u)) {
+        u = 'https://' + u;
+      }
+      return u;
+    }
+
+    function updateRouteMoveButtons() {
+      const rows = [...$('proxyRoutesList').querySelectorAll('.proxy-route-row')];
+      rows.forEach((row, idx) => {
+        const upBtn = row.querySelector('.route-up-btn');
+        const downBtn = row.querySelector('.route-down-btn');
+        if (upBtn) upBtn.disabled = idx === 0;
+        if (downBtn) downBtn.disabled = idx === rows.length - 1;
+      });
+      const addBtn = $('addProxyRouteBtn');
+      if (addBtn) addBtn.disabled = rows.length >= MAX_PROXY_ROUTES;
+    }
+
+    function ensureEmptyPlaceholder() {
+      const list = $('proxyRoutesList');
+      const hasRows = list.querySelectorAll('.proxy-route-row').length > 0;
+      let emptyEl = list.querySelector('.proxy-routes-empty');
+      if (!hasRows && !emptyEl) {
+        emptyEl = document.createElement('div');
+        emptyEl.className = 'proxy-routes-empty';
+        emptyEl.textContent = '暂未配置反代线路，点击右上角「+ 添加线路」创建（最多 12 条）';
+        list.appendChild(emptyEl);
+      } else if (hasRows && emptyEl) {
+        emptyEl.remove();
+      }
+    }
+
+    async function probeRouteRow(rowEl) {
+      const urlInput = rowEl.querySelector('.route-url-input');
+      const statusEl = rowEl.querySelector('.route-test-status');
+      const btn = rowEl.querySelector('.route-test-btn');
+      const raw = urlInput?.value.trim() || '';
+
+      if (!raw) {
+        statusEl.className = 'route-test-status err';
+        statusEl.textContent = '请先填写反代服务器地址';
+        return { ok: false };
+      }
+
+      const probeUrl = normalizeProbeUrl(raw);
+      try {
+        new URL(probeUrl);
+      } catch (_) {
+        statusEl.className = 'route-test-status err';
+        statusEl.textContent = 'URL 格式无效，请检查域名拼写';
+        return { ok: false };
+      }
+
+      btn.disabled = true;
+      btn.textContent = '测速中…';
+      statusEl.className = 'route-test-status';
+      statusEl.textContent = `正在探测 ${probeUrl} …`;
+
+      try {
+        if (!needsSetup && verifiedPassword) {
+          const r = await fetch('/api/probe-proxy', {
+            method: 'POST',
+            headers: hdr(),
+            body: JSON.stringify({ url: probeUrl }),
+          });
+          const j = await r.json().catch(() => null);
+          if (j && typeof j.ok === 'boolean') {
+            if (j.ok) {
+              statusEl.className = 'route-test-status ok';
+              statusEl.textContent = `可达 · HTTP ${j.status || 200} · RTT ${j.rttMs ?? '--'} ms`;
+              return { ok: true, rttMs: j.rttMs };
+            }
+            statusEl.className = 'route-test-status err';
+            statusEl.textContent = `探测失败: ${j.error || `HTTP ${j.status || r.status}`}`;
+            return { ok: false };
+          }
+        }
+        const t0 = performance.now();
+        await fetch(`${probeUrl}/`, {
+          mode: 'no-cors',
+          cache: 'no-store',
+          signal: AbortSignal.timeout(5000),
+        });
+        const rtt = Math.round(performance.now() - t0);
+        statusEl.className = 'route-test-status ok';
+        statusEl.textContent = `可达 · 浏览器侧 RTT ${rtt} ms`;
+        return { ok: true, rttMs: rtt };
+      } catch (err) {
+        statusEl.className = 'route-test-status err';
+        statusEl.textContent = `不可达或超时 (${err?.name === 'TimeoutError' ? '5s 超时' : (err?.message || '网络错误')})`;
+        return { ok: false };
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '测速';
+      }
+    }
+
+    function createProxyRouteRow(route = {}) {
+      const id = (typeof route.id === 'string' && /^[a-zA-Z0-9_-]{1,32}$/.test(route.id))
+        ? route.id
+        : generateRouteId();
+      const name = typeof route.name === 'string' ? route.name : '';
+      const url = typeof route.url === 'string' ? route.url : '';
+      const enabled = route.enabled !== false;
+
+      const row = document.createElement('div');
+      row.className = 'proxy-route-row' + (enabled ? '' : ' is-disabled');
+      row.dataset.routeId = id;
+      row.innerHTML = `
+        <div class="proxy-route-main">
+          <label class="route-enable-toggle" title="勾选启用该线路">
+            <input type="checkbox" class="route-enabled-input" ${enabled ? 'checked' : ''} />
+            <span>启用</span>
+          </label>
+          <input type="text" class="route-name-input" maxlength="40" autocomplete="off" placeholder="线路名称 (如: 新加坡主线)" value="${escapeHtml(name)}" />
+          <input type="url" class="route-url-input" autocomplete="off" placeholder="反代地址 (如: https://proxy.example.com)" value="${escapeHtml(url)}" />
+          <div class="route-row-actions">
+            <button type="button" class="small-btn route-test-btn">测速</button>
+            <button type="button" class="small-btn route-move-btn route-up-btn" title="上移">↑</button>
+            <button type="button" class="small-btn route-move-btn route-down-btn" title="下移">↓</button>
+            <button type="button" class="small-btn route-del-btn" title="删除线路">删除</button>
+          </div>
+        </div>
+        <div class="route-test-status"></div>
+      `;
+
+      const enabledInput = row.querySelector('.route-enabled-input');
+      enabledInput.onchange = () => {
+        row.classList.toggle('is-disabled', !enabledInput.checked);
+      };
+
+      row.querySelector('.route-test-btn').onclick = () => probeRouteRow(row);
+      row.querySelector('.route-up-btn').onclick = () => {
+        const prev = row.previousElementSibling;
+        if (prev && prev.classList.contains('proxy-route-row')) {
+          row.parentElement.insertBefore(row, prev);
+          updateRouteMoveButtons();
+        }
+      };
+      row.querySelector('.route-down-btn').onclick = () => {
+        const next = row.nextElementSibling;
+        if (next && next.classList.contains('proxy-route-row')) {
+          row.parentElement.insertBefore(next, row);
+          updateRouteMoveButtons();
+        }
+      };
+      row.querySelector('.route-del-btn').onclick = () => {
+        row.remove();
+        ensureEmptyPlaceholder();
+        updateRouteMoveButtons();
+      };
+
+      return row;
+    }
+
+    function renderProxyRoutes(routes) {
+      const list = $('proxyRoutesList');
+      list.innerHTML = '';
+      const arr = Array.isArray(routes) ? routes.slice(0, MAX_PROXY_ROUTES) : [];
+      arr.forEach((r) => list.appendChild(createProxyRouteRow(r)));
+      ensureEmptyPlaceholder();
+      updateRouteMoveButtons();
+    }
+
+    function collectAndValidateProxyRoutes() {
+      const rows = [...$('proxyRoutesList').querySelectorAll('.proxy-route-row')];
+      if (rows.length > MAX_PROXY_ROUTES) {
+        return { error: `反代线路最多允许配置 ${MAX_PROXY_ROUTES} 条` };
+      }
+
+      const routes = [];
+      const seenIds = new Set();
+      for (let i = 0; i < rows.length; i++) {
+        const row = rows[i];
+        const nameInput = row.querySelector('.route-name-input');
+        const urlInput = row.querySelector('.route-url-input');
+        const enabledInput = row.querySelector('.route-enabled-input');
+
+        const name = nameInput.value.trim();
+        const rawUrl = urlInput.value.trim();
+        const enabled = Boolean(enabledInput.checked);
+
+        // 跳过完全空白的占位行
+        if (!name && !rawUrl) continue;
+
+        if (!name) {
+          nameInput.focus();
+          return { error: `第 ${i + 1} 条反代线路缺少自定义名称` };
+        }
+        if (name.length > 40) {
+          nameInput.focus();
+          return { error: `第 ${i + 1} 条线路名称不能超过 40 个字符` };
+        }
+        if (/[<>]/.test(name)) {
+          nameInput.focus();
+          return { error: `第 ${i + 1} 条线路名称不能包含 < 或 > 字符` };
+        }
+
+        const normalizedUrl = normalizeSaveRouteUrl(rawUrl);
+        if (!normalizedUrl) {
+          urlInput.focus();
+          return { error: `第 ${i + 1} 条反代线路「${name}」缺少服务器地址` };
+        }
+
+        let parsed;
+        try {
+          parsed = new URL(normalizedUrl);
+        } catch (_) {
+          urlInput.focus();
+          return { error: `第 ${i + 1} 条反代线路「${name}」URL 格式无效` };
+        }
+        if (!['http:', 'https:', 'ws:', 'wss:'].includes(parsed.protocol)) {
+          urlInput.focus();
+          return { error: `第 ${i + 1} 条反代线路「${name}」仅支持 http/https/ws/wss 协议` };
+        }
+
+        let id = row.dataset.routeId || generateRouteId();
+        if (!/^[a-zA-Z0-9_-]{1,32}$/.test(id) || seenIds.has(id)) {
+          id = generateRouteId();
+        }
+        seenIds.add(id);
+
+        routes.push({ id, name, url: normalizedUrl, enabled });
+      }
+      return { routes };
+    }
+
+    $('addProxyRouteBtn').onclick = () => {
+      const list = $('proxyRoutesList');
+      const count = list.querySelectorAll('.proxy-route-row').length;
+      if (count >= MAX_PROXY_ROUTES) {
+        return say(`最多支持 ${MAX_PROXY_ROUTES} 条反代线路`);
+      }
+      const row = createProxyRouteRow({ name: '', url: '', enabled: true });
+      list.appendChild(row);
+      ensureEmptyPlaceholder();
+      updateRouteMoveButtons();
+      row.querySelector('.route-name-input')?.focus();
+    };
+
+    $('testAllRoutesBtn').onclick = async () => {
+      const rows = [...$('proxyRoutesList').querySelectorAll('.proxy-route-row')].filter(
+        (r) => r.querySelector('.route-url-input')?.value.trim()
+      );
+      if (rows.length === 0) {
+        return say('请先添加至少一条已填写地址的反代线路');
+      }
+      const btn = $('testAllRoutesBtn');
+      btn.disabled = true;
+      btn.textContent = '测速中…';
+      try {
+        // 已鉴权时优先走 _worker.js 批量测速接口，单次请求并发探测所有线路
+        if (!needsSetup && verifiedPassword) {
+          const payloadRoutes = [];
+          const rowById = new Map();
+          rows.forEach((row, idx) => {
+            const rid = row.dataset.routeId || `row_${idx}`;
+            const name = row.querySelector('.route-name-input')?.value.trim() || `线路 ${idx + 1}`;
+            const raw = row.querySelector('.route-url-input')?.value.trim() || '';
+            const probeUrl = normalizeProbeUrl(raw);
+            const statusEl = row.querySelector('.route-test-status');
+            if (statusEl) {
+              statusEl.className = 'route-test-status';
+              statusEl.textContent = `正在探测 ${probeUrl} …`;
+            }
+            payloadRoutes.push({ id: rid, name, url: probeUrl });
+            rowById.set(rid, row);
+          });
+
+          const r = await fetch('/api/probe-proxy', {
+            method: 'POST',
+            headers: hdr(),
+            body: JSON.stringify({ routes: payloadRoutes }),
+          });
+          const j = await r.json().catch(() => null);
+          if (r.ok && j && Array.isArray(j.results)) {
+            let okCount = 0;
+            j.results.forEach((item, idx) => {
+              const row = rowById.get(item.id) || rows[idx];
+              const statusEl = row?.querySelector('.route-test-status');
+              if (!statusEl) return;
+              if (item.ok) {
+                okCount++;
+                statusEl.className = 'route-test-status ok';
+                statusEl.textContent = `可达 · HTTP ${item.status || 200} · RTT ${item.rttMs ?? '--'} ms`;
+              } else {
+                statusEl.className = 'route-test-status err';
+                statusEl.textContent = `探测失败: ${item.error || `HTTP ${item.status || r.status}`}`;
+              }
+            });
+            say(`全部测速完成：${okCount}/${rows.length} 条线路可达`, okCount > 0);
+            return;
+          }
+        }
+
+        // 降级：逐条探测（首次初始化未设密前）
+        const results = await Promise.all(rows.map((r) => probeRouteRow(r)));
+        const okCount = results.filter((x) => x && x.ok).length;
+        say(`全部测速完成：${okCount}/${rows.length} 条线路可达`, okCount > 0);
+      } catch (err) {
+        say('批量测速失败: ' + (err?.message || '网络连接异常'));
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '一键全部测速';
+      }
+    };
+
+    const DEFAULT_TRANSLATE_MODEL = 'models/gemini-4-live-translate';
+    const MODEL_ID_RE = /^(models\/)?[a-zA-Z0-9._-]{2,80}$/;
+
+    function updateModelPairHint(presetEl, customEl, hintEl) {
+      if (!presetEl || !customEl || !hintEl) return;
+      const isCustom = presetEl.value === '__custom__';
+      customEl.hidden = !isCustom;
+      const raw = isCustom ? customEl.value.trim() : presetEl.value;
+      const effective = raw
+        ? (raw.startsWith('models/') ? raw : `models/${raw}`)
+        : '(未填写)';
+      hintEl.textContent = `当前生效 ID: ${effective}`;
+    }
+
+    function applyModelValueToPair(presetEl, customEl, hintEl, rawVal, fallbackDefault) {
+      if (!presetEl || !customEl) return;
+      const val = (typeof rawVal === 'string' && rawVal.trim()) ? rawVal.trim() : fallbackDefault;
+      const hasPreset = [...presetEl.options].some((o) => o.value !== '__custom__' && o.value === val);
+      if (hasPreset) {
+        presetEl.value = val;
+        customEl.value = '';
+        customEl.hidden = true;
+      } else {
+        presetEl.value = '__custom__';
+        customEl.value = val;
+        customEl.hidden = false;
+      }
+      updateModelPairHint(presetEl, customEl, hintEl);
+    }
+
+    function readAndValidateModelPair(presetEl, customEl, labelText) {
+      if (!presetEl || !customEl) return { value: '' };
+      if (presetEl.value !== '__custom__') {
+        return { value: presetEl.value };
+      }
+      const raw = customEl.value.trim();
+      if (!raw) {
+        customEl.focus();
+        return { error: `请填写「${labelText}」的自定义模型 ID` };
+      }
+      if (raw.includes('..') || /[<>'"\s]/.test(raw) || /javascript:|on\w+=/i.test(raw) || !MODEL_ID_RE.test(raw)) {
+        customEl.focus();
+        return { error: `「${labelText}」模型 ID 格式无效，仅允许字母、数字、点、下划线与连字符 (如 models/gemini-4-live-translate)` };
+      }
+      const normalized = raw.startsWith('models/') ? raw : `models/${raw}`;
+      return { value: normalized };
+    }
+
+    function resetModelInputsToDefault() {
+      applyModelValueToPair(
+        $('translateModelPreset'),
+        $('translateModelCustom'),
+        $('translateModelHint'),
+        DEFAULT_TRANSLATE_MODEL,
+        DEFAULT_TRANSLATE_MODEL
+      );
+    }
+
+    $('translateModelPreset').onchange = () => {
+      updateModelPairHint($('translateModelPreset'), $('translateModelCustom'), $('translateModelHint'));
+      if ($('translateModelPreset').value === '__custom__') $('translateModelCustom').focus();
+    };
+    $('translateModelCustom').oninput = () => {
+      updateModelPairHint($('translateModelPreset'), $('translateModelCustom'), $('translateModelHint'));
+    };
+    $('resetModelBtn').onclick = () => {
+      resetModelInputsToDefault();
+      say('已重置为 Gemini 4 默认同传模型，请点击「保存服务端参数」生效', true);
+    };
+    resetModelInputsToDefault();
+
+    function applyServerDataToForm(j) {
+      if (!j || typeof j !== 'object') return;
+      if (typeof j.geminiApiKeyMasked === 'string') {
+        $('keyMasked').textContent = j.geminiApiKeyMasked
+          ? `当前已存密钥: ${j.geminiApiKeyMasked}`
+          : '当前尚未配置服务端密钥';
+      }
+      if (typeof j.accessCode === 'string') $('code').value = j.accessCode;
+      if (Array.isArray(j.proxyRoutes)) {
+        renderProxyRoutes(j.proxyRoutes);
+      } else if (typeof j.hfRelayUrl === 'string' && j.hfRelayUrl.trim()) {
+        renderProxyRoutes([{ id: 'default', name: '默认反代线路', url: j.hfRelayUrl.trim(), enabled: true }]);
+      } else {
+        renderProxyRoutes([]);
+      }
+      if (typeof j.targetLanguage === 'string' && j.targetLanguage) {
+        $('lang').value = j.targetLanguage === 'zh-HK' ? 'yue' : j.targetLanguage;
+      }
+
+      const defaultModel = j.defaultModel || DEFAULT_TRANSLATE_MODEL;
+      const activeModel = j.translateModel || j.ultraModel || defaultModel;
+      applyModelValueToPair(
+        $('translateModelPreset'),
+        $('translateModelCustom'),
+        $('translateModelHint'),
+        activeModel,
+        defaultModel
+      );
+    }
+
+    $('tabServerBtn').onclick = () => {
+      $('tabServerBtn').classList.add('active');
+      $('tabUiCmsBtn').classList.remove('active');
+      $('serverSettingsCard').hidden = false;
+      $('uiCmsCard').hidden = true;
+    };
+    $('tabUiCmsBtn').onclick = () => {
+      $('tabUiCmsBtn').classList.add('active');
+      $('tabServerBtn').classList.remove('active');
+      $('serverSettingsCard').hidden = true;
+      $('uiCmsCard').hidden = false;
+      renderCmsModules();
+    };
+
+    $('launchVisualCmsBtn').onclick = () => {
+      sessionStorage.setItem('cms_admin_password', verifiedPassword);
+      sessionStorage.setItem('cms_edit_active', '1');
+      window.open('index.html?edit=1', '_blank');
+    };
+
+    async function load() {
+      verifiedPassword = $('pwd').value;
+      const btn = $('loadBtn');
+      btn.disabled = true;
+      try {
+        const r = await fetch('/api/admin', { headers: hdr() });
+        const j = await r.json().catch(() => null);
+        if (!j) {
+          return say(`接口返回异常 (HTTP ${r.status})，请确认已部署在 Cloudflare Pages 并绑定 TRANSLATE_KV`);
+        }
+        if (!r.ok) return say(j.error || `密码验证未通过 (HTTP ${r.status})`);
+
+        if (j.needsSetup) {
+          setSetupUiState(true);
+          $('keyMasked').textContent = '当前尚未配置服务端密钥';
+          renderProxyRoutes([]);
+          resetModelInputsToDefault();
+          return;
+        }
+
+        setSetupUiState(false);
+        sessionStorage.setItem('cms_admin_password', verifiedPassword);
+        $('loginCard').hidden = true;
+        $('mainPanel').hidden = false;
+        applyServerDataToForm(j);
+        say('配置已读取', true);
+
+        await window.UI_CMS?.fetchConfig();
+        renderCmsModules();
+      } catch (err) {
+        say('读取配置失败: ' + (err?.message || '网络连接异常'));
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    $('loginForm').onsubmit = (e) => {
+      e.preventDefault();
+      if (!needsSetup) load();
+    };
+
+    $('saveServerBtn').onclick = async () => {
+      const checked = collectAndValidateProxyRoutes();
+      if (checked.error) {
+        return say(checked.error);
+      }
+      const proxyRoutes = checked.routes;
+      const firstEnabled = proxyRoutes.find((r) => r.enabled);
+
+      const modelCheck = readAndValidateModelPair($('translateModelPreset'), $('translateModelCustom'), '同传模型');
+      if (modelCheck.error) return say(modelCheck.error);
+
+      const enteredKey = $('key').value.trim();
+      const clearKey = $('clearKeyCheck').checked;
+      const body = {
+        geminiApiKey: clearKey ? '' : enteredKey,
+        clearGeminiApiKey: clearKey,
+        accessCode: $('code').value.trim(),
+        proxyRoutes,
+        hfRelayUrl: firstEnabled ? firstEnabled.url : '',
+        targetLanguage: $('lang').value,
+        translateModel: modelCheck.value,
+      };
+      if (needsSetup) {
+        const newPwd = $('pwd').value;
+        if (newPwd.length < 6) {
+          $('pwd').focus();
+          return say('请先在上方设置至少 6 位的管理密码');
+        }
+        body.newAdminPassword = newPwd;
+      }
+
+      const btn = $('saveServerBtn');
+      btn.disabled = true;
+      btn.textContent = '正在保存…';
+      try {
+        const r = await fetch('/api/admin', { method: 'PUT', headers: hdr(), body: JSON.stringify(body) });
+        const j = await r.json().catch(() => null);
+        if (!j) return say(`保存失败 (HTTP ${r.status})，服务端响应非 JSON`);
+        if (!r.ok) return say(j.error || `保存失败 (HTTP ${r.status})`);
+
+        // 直接用接口返回值/已提交值回写 UI，彻底规避 Cloudflare KV 最终一致性回读旧值
+        $('key').value = '';
+        $('clearKeyCheck').checked = false;
+        if (needsSetup) {
+          verifiedPassword = $('pwd').value;
+          sessionStorage.setItem('cms_admin_password', verifiedPassword);
+          setSetupUiState(false);
+          $('loginCard').hidden = true;
+        }
+        if (j.settings && typeof j.settings === 'object') {
+          applyServerDataToForm(j.settings);
+        } else if (typeof j.geminiApiKeyMasked === 'string' || Array.isArray(j.proxyRoutes)) {
+          applyServerDataToForm(j);
+        } else {
+          if (clearKey) {
+            $('keyMasked').textContent = '当前尚未配置服务端密钥';
+          } else if (enteredKey) {
+            const masked = enteredKey.length > 8 ? `${enteredKey.slice(0, 4)}…${enteredKey.slice(-4)}` : '已配置';
+            $('keyMasked').textContent = `当前已存密钥: ${masked}`;
+          }
+          $('code').value = body.accessCode;
+          renderProxyRoutes(proxyRoutes);
+          $('lang').value = body.targetLanguage;
+          applyModelValueToPair(
+            $('translateModelPreset'),
+            $('translateModelCustom'),
+            $('translateModelHint'),
+            body.translateModel,
+            DEFAULT_TRANSLATE_MODEL
+          );
+        }
+
+        say('服务端参数、多线路与模型配置已保存到云端 KV', true);
+        await window.UI_CMS?.fetchConfig();
+        renderCmsModules();
+      } catch (err) {
+        say('保存请求失败: ' + (err?.message || '网络连接异常'));
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '保存服务端参数';
+      }
+    };
+
+    // 与 public/ui-cms.js DEFAULT_UI_CONFIG 100% 同步的分组清单
+    const MODULE_GROUPS = [
+      {
+        id: 'header',
+        title: '页面头部与运行状态 (Header & Status)',
+        keys: [
+          'app_title', 'app_sub', 'lang_toggle',
+          'status_idle', 'status_connecting', 'status_live', 'status_paused', 'status_error',
+        ],
+      },
+      {
+        id: 'health_bar',
+        title: '底栏健康度与遥测监控条 (Footer Health & Telemetry)',
+        keys: [
+          'hm_good', 'hm_fair', 'hm_poor',
+          'hm_live', 'hm_avg', 'hm_min', 'hm_max',
+          'hm_load', 'hm_traffic',
+        ],
+      },
+      {
+        id: 'engine_lang',
+        title: '目标语种与播报音色 (Language & Voice)',
+        keys: [
+          'label_target_lang', 'label_voice', 'label_multi_voice', 'multi_voice_title', 'multi_voice_config',
+        ],
+      },
+      {
+        id: 'cadence_source',
+        title: '音源通道、增益与开关 (Audio Source, Gain & Toggles)',
+        keys: [
+          'label_audio_source', 'src_mic', 'src_system', 'label_vol',
+          'check_mic_proc', 'check_transcripts', 'check_echo_target',
+        ],
+      },
+      {
+        id: 'advanced_route',
+        title: '连接路线、多线路热备、缓冲池、设备与密钥抽屉 (Route, Failover & Auth Drawer)',
+        keys: [
+          'label_advanced_drawer', 'label_conn_mode', 'conn_hf', 'conn_direct',
+          'label_proxy_route', 'proxy_route_auto', 'proxy_route_empty', 'label_parallel_backup',
+          'label_jitter_buf', 'jitter_ready', 'jitter_streaming', 'jitter_buffering',
+          'label_in_dev', 'label_out_dev',
+          'label_code', 'ph_code', 'label_key', 'ph_key',
+        ],
+      },
+      {
+        id: 'gate_acoustic',
+        title: '抗串音噪声门与近讲校准 (Noise Gate & Proximity EQ)',
+        keys: [
+          'gate_title', 'proximity_eq_label', 'gate_muted', 'gate_hold', 'gate_open',
+          'gate_thresh', 'gate_guide',
+        ],
+      },
+      {
+        id: 'passthrough',
+        title: '原声直出透传 (Direct Mic Passthrough)',
+        keys: ['pt_idle', 'pt_active', 'pt_locked', 'pt_tip', 'hotkey_label'],
+      },
+      {
+        id: 'actions',
+        title: '走带控制与遥测指标 (Transport & Telemetry)',
+        keys: [
+          'btn_start', 'btn_pause', 'btn_resume', 'btn_stop', 'btn_stop_confirm',
+          'stat_backlog', 'btn_jump_latest', 'label_catchup', 'stat_reconnects', 'unit_times',
+        ],
+      },
+      {
+        id: 'subs',
+        title: '双语监听字幕台 (Bilingual Stage Monitor)',
+        keys: [
+          'subs_title', 'subs_clear', 'subs_jump_bottom',
+          'subs_source', 'subs_target', 'subs_empty_src', 'subs_empty_dst',
+        ],
+      },
+      {
+        id: 'footer',
+        title: '页脚链接 (Footer)',
+        keys: ['link_admin'],
+      },
+    ];
+
+    function renderCmsModules() {
+      const container = $('cmsModulesContainer');
+      container.innerHTML = '';
+      const cfg = window.UI_CMS?.getConfig() || {};
+      const iconLibrary = window.UI_CMS?.ICON_LIBRARY || {};
+
+      MODULE_GROUPS.forEach((group) => {
+        const groupEl = document.createElement('div');
+        groupEl.className = 'cms-module-group';
+        groupEl.innerHTML = `
+          <div class="cms-module-header">${escapeHtml(group.title)}</div>
+          <div class="cms-table-head">
+            <span>绑定 Key</span>
+            <span>中文文案 / 占位词</span>
+            <span>英文文案 / 占位词</span>
+            <span>图标标识 (Icon)</span>
+          </div>
+          <div class="cms-group-items"></div>
+        `;
+        const itemsWrap = groupEl.querySelector('.cms-group-items');
+
+        group.keys.forEach((key) => {
+          let item = cfg[key];
+          if (!item) item = cfg[key] = { text: { zh: '', en: '' }, icon: 'none' };
+
+          const isPh = !!item.placeholder;
+          const zhVal = isPh ? (item.placeholder?.zh || '') : (item.text?.zh || '');
+          const enVal = isPh ? (item.placeholder?.en || '') : (item.text?.en || '');
+          const curIcon = item.icon || 'none';
+
+          const row = document.createElement('div');
+          row.className = 'cms-item-row';
+          row.innerHTML = `
+            <div class="cms-item-key" title="${escapeHtml(key)}">${escapeHtml(key)}</div>
+            <div>
+              <div class="cms-mobile-label">中文</div>
+              <input type="text" class="cms-field-input input-zh" value="${escapeHtml(zhVal)}" placeholder="${isPh ? '占位词 (中文)' : '中文'}" />
+            </div>
+            <div>
+              <div class="cms-mobile-label">English</div>
+              <input type="text" class="cms-field-input input-en" value="${escapeHtml(enVal)}" placeholder="${isPh ? 'Placeholder (EN)' : 'English'}" />
+            </div>
+            <div>
+              <div class="cms-mobile-label">图标 (Icon)</div>
+              <select class="cms-icon-select select-icon">
+                <option value="none" ${curIcon === 'none' ? 'selected' : ''}>none (无)</option>
+              </select>
+            </div>
+          `;
+
+          const selectEl = row.querySelector('.select-icon');
+          for (const iconName in iconLibrary) {
+            if (!Object.prototype.hasOwnProperty.call(iconLibrary, iconName)) continue;
+            const opt = document.createElement('option');
+            opt.value = iconName;
+            opt.textContent = iconName;
+            if (curIcon === iconName) opt.selected = true;
+            selectEl.appendChild(opt);
+          }
+
+          const zhInput = row.querySelector('.input-zh');
+          const enInput = row.querySelector('.input-en');
+
+          zhInput.oninput = () => {
+            if (isPh) {
+              if (!item.placeholder) item.placeholder = {};
+              item.placeholder.zh = zhInput.value;
+            } else {
+              if (!item.text) item.text = {};
+              item.text.zh = zhInput.value;
+            }
+          };
+
+          enInput.oninput = () => {
+            if (isPh) {
+              if (!item.placeholder) item.placeholder = {};
+              item.placeholder.en = enInput.value;
+            } else {
+              if (!item.text) item.text = {};
+              item.text.en = enInput.value;
+            }
+          };
+
+          selectEl.onchange = () => {
+            item.icon = selectEl.value;
+          };
+
+          itemsWrap.appendChild(row);
+        });
+
+        container.appendChild(groupEl);
+      });
+    }
+
+    $('saveUiCmsBtn').onclick = async () => {
+      const cfg = window.UI_CMS?.getConfig();
+      if (!cfg) return say('配置对象无效');
+
+      const btn = $('saveUiCmsBtn');
+      btn.disabled = true;
+      btn.textContent = '正在保存…';
+
+      try {
+        const res = await fetch('/api/ui-config', {
+          method: 'PUT',
+          headers: hdr(),
+          body: JSON.stringify(cfg),
+        });
+        const data = await res.json().catch(() => ({}));
+
+        if (!res.ok) {
+          say(data.error || `保存 UI 配置失败 (HTTP ${res.status})`);
+          return;
+        }
+
+        localStorage.setItem('ui_custom_config', JSON.stringify(cfg));
+        say('UI 文案与图标配置已保存到云端 KV', true);
+      } catch (err) {
+        say('请求出错: ' + (err?.message || '网络连接异常'));
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '保存 UI 配置到云端 KV';
+      }
+    };
+
+    $('exportUiBtn').onclick = () => {
+      const cfg = window.UI_CMS?.getConfig();
+      const blob = new Blob([JSON.stringify(cfg, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `ui_cms_config_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    };
+
+    $('importUiBtn').onclick = () => $('importUiFileInput').click();
+    $('importUiFileInput').onchange = (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (evt) => {
+        try {
+          const parsed = JSON.parse(evt.target.result);
+          if (parsed && typeof parsed === 'object') {
+            window.UI_CMS?.setConfig(parsed);
+            renderCmsModules();
+            say('UI 配置已导入，请点击保存同步至云端 KV', true);
+          } else {
+            say('导入文件结构无效，应为 JSON 对象');
+          }
+        } catch (_) {
+          say('JSON 格式解析失败，请检查导入文件');
+        }
+      };
+      reader.readAsText(file);
+      $('importUiFileInput').value = '';
+    };
+
+    $('resetUiBtn').onclick = () => {
+      if (confirm('确定要恢复默认 UI 配置吗？')) {
+        const def = JSON.parse(JSON.stringify(window.UI_CMS?.DEFAULT_CONFIG || {}));
+        localStorage.removeItem('ui_custom_config');
+        window.UI_CMS?.setConfig(def);
+        renderCmsModules();
+        say('已恢复默认配置，请点击保存同步至云端 KV', true);
+      }
+    };
+
+    function escapeHtml(s) {
+      return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    const savedAdminPwd = sessionStorage.getItem('cms_admin_password');
+    if (savedAdminPwd) {
+      $('pwd').value = savedAdminPwd;
+      load();
+    } else {
+      fetch('/api/admin')
+        .then(async (r) => {
+          const j = await r.json().catch(() => null);
+          if (!j) return;
+          if (j.needsSetup) load();
+          else if (r.status === 503 && j.error) say(j.error);
+        })
+        .catch(() => {});
+    }
+  </script>
+</body>
+</html>

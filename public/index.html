@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>同声传译控台 · Gemini Live</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main>
+    <header>
+      <div class="brand-group">
+        <h1>
+          <span data-ui="app_title"></span>
+          <small data-ui="app_sub"></small>
+        </h1>
+      </div>
+      <div class="header-right">
+        <!-- 场次计时器 (On-Air Clock) -->
+        <span id="sessionTimer" class="session-timer" hidden>00:00:00</span>
+        <button id="langToggleBtn" type="button" class="lang-btn" data-ui="lang_toggle" title="Switch Language / 切换中英文"></button>
+        <span id="status" class="status idle" data-ui-dynamic="status_idle"></span>
+      </div>
+    </header>
+
+    <!-- 实时同传双栏工作区 (一屏全屏呈现) -->
+    <section id="panelLive">
+      <div class="booth-grid">
+        <!-- 左栏: 导播机架控制面板 -->
+        <div class="card">
+          <div class="rack-grid">
+            <!-- 行 1: 目标语言 (左) + 播报音色 (右) -->
+            <div class="row-dual">
+              <div class="field-block">
+                <label for="targetLang" class="field-label" data-ui="label_target_lang"></label>
+                <select id="targetLang">
+                  <option value="en">English (英语)</option>
+                  <option value="zh-CN">中文 (普通话 Mandarin)</option>
+                  <option value="zh-TW">中文 (繁体中文 Traditional)</option>
+                  <option value="yue">中文 (粤语 Cantonese · 廣東話)</option>
+                  <option value="ja">日本語 (日语)</option>
+                  <option value="ko">한국어 (韩语)</option>
+                  <option value="es">Español (西班牙语)</option>
+                  <option value="fr">Français (法语)</option>
+                  <option value="de">Deutsch (德语)</option>
+                  <option value="ru">Русский (俄语)</option>
+                  <option value="pt">Português (葡萄牙语)</option>
+                  <option value="it">Italiano (意大利语)</option>
+                  <option value="ar">العربية (阿拉伯语)</option>
+                  <option value="af">Afrikaans (南非荷兰语)</option>
+                  <option value="ak">Akan (阿肯语)</option>
+                  <option value="sq">Albanian (阿尔巴尼亚语)</option>
+                  <option value="am">Amharic (阿姆哈拉语)</option>
+                  <option value="hy">Armenian (亚美尼亚语)</option>
+                  <option value="az">Azerbaijani (阿塞拜疆语)</option>
+                  <option value="eu">Basque (巴斯克语)</option>
+                  <option value="be">Belarusian (白俄罗斯语)</option>
+                  <option value="bn">Bengali (孟加拉语)</option>
+                  <option value="bs">Bosnian (波斯尼亚语)</option>
+                  <option value="bg">Bulgarian (保加利亚语)</option>
+                  <option value="my">Burmese (缅甸语)</option>
+                  <option value="ca">Catalan (加泰罗尼亚语)</option>
+                  <option value="hr">Croatian (克罗地亚语)</option>
+                  <option value="cs">Czech (捷克语)</option>
+                  <option value="da">Danish (丹麦语)</option>
+                  <option value="nl">Dutch (荷兰语)</option>
+                  <option value="et">Estonian (爱沙尼亚语)</option>
+                  <option value="fil">Filipino / Tagalog (菲律宾语)</option>
+                  <option value="fi">Finnish (芬兰语)</option>
+                  <option value="gl">Galician (加利西亚语)</option>
+                  <option value="ka">Georgian (格鲁吉亚语)</option>
+                  <option value="el">Greek (希腊语)</option>
+                  <option value="gu">Gujarati (古吉拉特语)</option>
+                  <option value="ha">Hausa (豪萨语)</option>
+                  <option value="he">Hebrew (希伯来语)</option>
+                  <option value="hi">Hindi (印地语)</option>
+                  <option value="hu">Hungarian (匈牙利语)</option>
+                  <option value="is">Icelandic (冰岛语)</option>
+                  <option value="ig">Igbo (伊博语)</option>
+                  <option value="id">Indonesian (印尼语)</option>
+                  <option value="ga">Irish (爱尔兰语)</option>
+                  <option value="jv">Javanese (爪哇语)</option>
+                  <option value="kn">Kannada (卡纳达语)</option>
+                  <option value="kk">Kazakh (哈萨克语)</option>
+                  <option value="km">Khmer (高棉语)</option>
+                  <option value="rw">Kinyarwanda (卢旺达语)</option>
+                  <option value="lo">Lao (老挝语)</option>
+                  <option value="lv">Latvian (拉脱维亚语)</option>
+                  <option value="lt">Lithuanian (立陶宛语)</option>
+                  <option value="mk">Macedonian (马其顿语)</option>
+                  <option value="ms">Malay (马来语)</option>
+                  <option value="ml">Malayalam (马拉雅拉姆语)</option>
+                  <option value="mt">Maltese (马耳他语)</option>
+                  <option value="mr">Marathi (马拉地语)</option>
+                  <option value="mn">Mongolian (蒙古语)</option>
+                  <option value="ne">Nepali (尼泊尔语)</option>
+                  <option value="no">Norwegian (挪威语)</option>
+                  <option value="fa">Persian (波斯语)</option>
+                  <option value="pl">Polish (波兰语)</option>
+                  <option value="pa">Punjabi (旁遮普语)</option>
+                  <option value="ro">Romanian (罗马尼亚语)</option>
+                  <option value="sr">Serbian (塞尔维亚语)</option>
+                  <option value="sd">Sindhi (信德语)</option>
+                  <option value="si">Sinhala (僧伽罗语)</option>
+                  <option value="sk">Slovak (斯洛伐克语)</option>
+                  <option value="sl">Slovenian (斯洛文尼亚语)</option>
+                  <option value="so">Somali (索马里语)</option>
+                  <option value="su">Sundanese (巽他语)</option>
+                  <option value="sw">Swahili (斯瓦希里语)</option>
+                  <option value="sv">Swedish (瑞典语)</option>
+                  <option value="ta">Tamil (泰米尔语)</option>
+                  <option value="te">Telugu (泰卢固语)</option>
+                  <option value="th">Thai (泰语)</option>
+                  <option value="tr">Turkish (土耳其语)</option>
+                  <option value="uk">Ukrainian (乌克兰语)</option>
+                  <option value="ur">Urdu (乌尔都语)</option>
+                  <option value="uz">Uzbek (乌兹别克语)</option>
+                  <option value="vi">Vietnamese (越南语)</option>
+                  <option value="cy">Welsh (威尔士语)</option>
+                  <option value="yo">Yoruba (约鲁巴语)</option>
+                  <option value="zu">Zulu (祖鲁语)</option>
+                </select>
+              </div>
+
+              <div class="field-block">
+                <div class="field-label voice-label-row">
+                  <label for="voiceSelect" data-ui="label_voice"></label>
+                  <label class="voice-multi-toggle" title="开启多角色音色快捷键，适合情景剧/多人对话实时切音色">
+                    <input id="multiVoiceEnable" type="checkbox" />
+                    <span data-ui="label_multi_voice"></span>
+                  </label>
+                </div>
+                <select id="voiceSelect">
+                  <option value="auto">Auto / 跟随原声 (极速留原声 · 固定默认 Kore)</option>
+                  <option value="Kore" selected>Kore (标准女声 · 沉稳)</option>
+                  <option value="Aoede">Aoede (柔和女声 · 轻快)</option>
+                  <option value="Zephyr">Zephyr (明亮女声 · 流畅)</option>
+                  <option value="Leda">Leda (青春女声 · 甜美)</option>
+                  <option value="Charon">Charon (庄重男声 · 沉稳)</option>
+                  <option value="Puck">Puck (活跃男声 · 亲切)</option>
+                  <option value="Fenrir">Fenrir (热情男声 · 浑厚)</option>
+                  <option value="Orus">Orus (稳重男声 · 清晰)</option>
+                  <option value="Callirrhoe">Callirrhoe (从容女声 · 自然)</option>
+                  <option value="Autonoe">Autonoe (清亮女声 · 智性)</option>
+                  <option value="Enceladus">Enceladus (气声男声 · 温和)</option>
+                  <option value="Iapetus">Iapetus (清晰男声 · 理性)</option>
+                  <option value="Umbriel">Umbriel (舒缓男声 · 随和)</option>
+                  <option value="Algieba">Algieba (顺滑男声 · 磁性)</option>
+                  <option value="Despina">Despina (柔顺女声 · 优雅)</option>
+                  <option value="Erinome">Erinome (清澈女声 · 精准)</option>
+                  <option value="Algenib">Algenib (沙哑男声 · 质感)</option>
+                  <option value="Rasalgethi">Rasalgethi (知性男声 · 稳健)</option>
+                  <option value="Laomedeia">Laomedeia (明快女声 · 活泼)</option>
+                  <option value="Achernar">Achernar (轻柔女声 · 细腻)</option>
+                  <option value="Alnilam">Alnilam (笃定男声 · 有力)</option>
+                  <option value="Schedar">Schedar (均衡男声 · 播音)</option>
+                  <option value="Gacrux">Gacrux (成熟女声 · 端庄)</option>
+                  <option value="Pulcherrima">Pulcherrima (干练女声 · 明朗)</option>
+                  <option value="Achird">Achird (友好男声 · 温和)</option>
+                  <option value="Zubenelgenubi">Zubenelgenubi (随性男声 · 口语)</option>
+                  <option value="Vindemiatrix">Vindemiatrix (温柔女声 · 沉静)</option>
+                  <option value="Sadachbia">Sadachbia (生动男声 · 轻快)</option>
+                  <option value="Sadaltager">Sadaltager (博学男声 · 从容)</option>
+                  <option value="Sulafat">Sulafat (温暖女声 · 亲和)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- 多角色音色快切区 (默认隐藏，勾选「多音色」展开) -->
+            <div id="multiVoiceRack" class="multi-voice-rack" hidden>
+              <div class="mv-header">
+                <span class="mv-title" data-ui="multi_voice_title"></span>
+                <label class="mv-delay-ctrl" title="切音色后，新音频出现后等待多久再播放（0.0s = 立即播放）">
+                  <span class="mv-delay-lbl" data-ui="multi_voice_delay"></span>
+                  <input id="voiceSwitchDelay" type="range" min="0" max="3" step="0.1" value="0" aria-label="New voice playback delay" />
+                  <span id="voiceSwitchDelayVal" class="mono-num mv-delay-val">0.0s</span>
+                </label>
+                <button type="button" id="multiVoiceConfigBtn" class="small-btn mv-edit-btn" data-ui="multi_voice_config"></button>
+              </div>
+              <div id="multiVoiceGrid" class="mv-grid" role="radiogroup" aria-label="Role Voice Hotkeys"></div>
+            </div>
+
+            <!-- 行 2: 音源通道 (左) + 监听增益 (右) -->
+            <div class="row-dual">
+              <div class="field-block">
+                <label class="field-label" data-ui="label_audio_source"></label>
+                <div class="pill-group" id="audioSourceGroup" role="radiogroup">
+                  <button type="button" class="pill-btn active" role="radio" aria-checked="true" data-src="mic" data-ui="src_mic"></button>
+                  <button type="button" class="pill-btn" role="radio" aria-checked="false" data-src="system" data-ui="src_system"></button>
+                </div>
+              </div>
+
+              <div class="field-block">
+                <div class="field-label">
+                  <span data-ui="label_vol"></span>
+                  <span class="mono-num" id="volNum">100%</span>
+                </div>
+                <div class="slider-shell">
+                  <input id="volume" type="range" min="0" max="1.5" step="0.05" value="1" />
+                </div>
+              </div>
+            </div>
+
+            <!-- 行 5: 紧凑可折行复选框栏 -->
+            <div class="checks-bar">
+              <label class="check-label" title="开启软降噪。佩戴耳机使用时建议关闭，避免触发移动端电话通话模式">
+                <input id="micProc" type="checkbox" />
+                <span data-ui="check_mic_proc"></span>
+              </label>
+
+              <label class="check-label">
+                <input id="transcripts" type="checkbox" checked />
+                <span data-ui="check_transcripts"></span>
+              </label>
+
+              <label class="check-label" title="说话人讲目标语言本身时，直接回声透传原语音频（极速同传模式生效）/ Echo audio when the target language is spoken">
+                <input id="echoTargetLang" type="checkbox" />
+                <span data-ui="check_echo_target"></span>
+              </label>
+            </div>
+
+            <!-- 行 6: 可折叠低频配置抽屉 (路线、反代地址、缓冲池、设备、密钥/访问码) -->
+            <details id="advancedDrawer" class="advanced-drawer">
+              <summary class="advanced-summary">
+                <span class="summary-left">
+                  <span class="summary-chevron" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                  </span>
+                  <span data-ui="label_advanced_drawer"></span>
+                </span>
+                <span class="summary-right">
+                  <span id="advancedSummaryText" class="summary-meta">反代 · 0.45s</span>
+                  <span id="jitterStateBadge" class="jitter-badge ready" data-ui-dynamic="jitter_ready"></span>
+                </span>
+              </summary>
+
+              <div class="advanced-body">
+                <div class="row-dual">
+                  <div class="field-block">
+                    <label class="field-label" data-ui="label_conn_mode"></label>
+                    <div class="pill-group" id="connModeGroup" role="radiogroup">
+                      <button type="button" class="pill-btn active" role="radio" aria-checked="true" data-mode="hf" data-ui="conn_hf"></button>
+                      <button type="button" class="pill-btn" role="radio" aria-checked="false" data-mode="direct" data-ui="conn_direct"></button>
+                    </div>
+                  </div>
+
+                  <div class="field-block">
+                    <label for="jitterBufferSelect" class="field-label" data-ui="label_jitter_buf"></label>
+                    <select id="jitterBufferSelect">
+                      <option value="0.08">0.08s</option>
+                      <option value="0.45" selected>0.45s</option>
+                      <option value="0.85">0.85s</option>
+                      <option value="1.0">1.00s</option>
+                      <option value="1.5">1.50s</option>
+                      <option value="2.4">2.40s</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div id="hfRouteRow" class="field-block hf-route-block">
+                  <label for="proxyRouteSelect" class="field-label" data-ui="label_proxy_route"></label>
+                  <div class="route-inline-row">
+                    <select id="proxyRouteSelect">
+                      <option value="auto" selected>自动 (最低延迟)</option>
+                    </select>
+                    <label class="check-label parallel-backup-check">
+                      <input id="parallelBackupEnable" type="checkbox" />
+                      <span data-ui="label_parallel_backup"></span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="row-dual">
+                  <div class="field-block" id="inDevRow">
+                    <label for="inputDevice" class="field-label" data-ui="label_in_dev"></label>
+                    <select id="inputDevice"></select>
+                  </div>
+
+                  <div class="field-block" id="outDevRow">
+                    <label for="outputDevice" class="field-label" data-ui="label_out_dev"></label>
+                    <select id="outputDevice"></select>
+                  </div>
+                </div>
+
+                <div class="row-dual">
+                  <div id="codeRow" class="field-block" hidden>
+                    <label for="code" class="field-label" data-ui="label_code"></label>
+                    <input id="code" type="password" autocomplete="off" data-ui-ph="ph_code" />
+                  </div>
+
+                  <div id="keyRow" class="field-block">
+                    <label for="key" class="field-label" data-ui="label_key"></label>
+                    <input id="key" type="password" autocomplete="off" data-ui-ph="ph_key" />
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            <!-- 行 7: 走带控制按钮 (开始 / 暂停 / 停止) -->
+            <div class="actions">
+              <button id="startBtn" type="button" class="primary" data-ui="btn_start"></button>
+              <button id="pauseBtn" type="button" class="pause-btn" disabled data-ui-dynamic="btn_pause"></button>
+              <button id="stopBtn" type="button" class="stop-btn" disabled data-ui-dynamic="btn_stop"></button>
+            </div>
+
+            <p id="msg" class="msg" role="alert" aria-live="polite"></p>
+
+            <!-- 行 8: 原声直出透传大键 (GPU scaleX 充能 + 三态高对比) -->
+            <div class="passthrough-wrap">
+              <button id="passthroughBtn" class="passthrough-btn idle" type="button">
+                <span class="pt-fill" id="ptFill"></span>
+                <span class="pt-label" id="ptLabel"></span>
+              </button>
+              <div class="passthrough-meta">
+                <span id="ptHint" data-ui="pt_tip"></span>
+                <button id="hotkeyBtn" class="small-btn hotkey-badge" type="button" title="点击后按键盘任意键更换快捷键 (Esc 取消)">
+                  <span id="hotkeyPrefix" data-ui="hotkey_label"></span>
+                  <kbd class="keycap" id="hotkeyKeycap">Space</kbd>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右栏: 声学抗串音门与近讲校准 + 遥测读数 + 监听字幕台 -->
+        <div class="booth-col-right">
+          <!-- 模块 1: 声学抗串音门 + 近讲低频削减 + 真实 dBFS 电平表与削波红灯 -->
+          <div class="card">
+            <div class="gate-header">
+              <div class="gate-controls-left">
+                <label class="check-label">
+                  <input id="gateEnable" type="checkbox" checked />
+                  <span data-ui="gate_title"></span>
+                </label>
+                <label class="check-label" title="开启 130Hz 高通与 280Hz 低频搁架衰减，消除指向性麦克风贴嘴近讲低频隆隆声">
+                  <input id="proximityEqEnable" type="checkbox" checked />
+                  <span data-ui="proximity_eq_label"></span>
+                </label>
+              </div>
+              <div class="gate-controls-right">
+                <button type="button" id="clipLed" class="clip-led" title="削波峰值锁定指示灯，点击复位 / Peak clip latch (click to clear)">
+                  <span class="clip-dot"></span>
+                  <span>CLIP</span>
+                </button>
+                <span id="gateState" class="gate-badge closed" data-ui-dynamic="gate_muted"></span>
+              </div>
+            </div>
+
+            <div class="gate-slider-row">
+              <span class="gate-thresh-label" data-ui="gate_thresh"></span>
+              <input id="gateThreshold" type="range" min="0.005" max="0.12" step="0.005" value="0.03" />
+              <span id="gateVal" class="gate-val-readout">-30 dB</span>
+            </div>
+
+            <div class="meter-scale">
+              <span>-60 dB</span>
+              <span>-45 dB</span>
+              <span>-30 dB</span>
+              <span>-15 dB</span>
+              <span>0 dB</span>
+            </div>
+            <div class="meter gated">
+              <div id="meterBar"></div>
+              <div id="peakHoldTick" class="peak-tick"></div>
+              <div id="gateMarker"></div>
+            </div>
+
+            <div class="hint-text gate-guide-text" data-ui="gate_guide"></div>
+          </div>
+
+          <!-- 模块 2: 遥测数据行 -->
+          <div class="stats-bar">
+            <div class="stat-tile">
+              <div class="stat-tile-top">
+                <span data-ui="stat_backlog"></span>
+                <button id="jumpLatestBtn" type="button" class="small-btn jump-live-btn" data-ui="btn_jump_latest"></button>
+              </div>
+              <div>
+                <span id="backlog" class="stat-figure accent">0.0</span>
+                <span class="stat-unit">s</span>
+              </div>
+            </div>
+
+            <div class="stat-tile">
+              <div class="stat-tile-top">
+                <label for="catchupRate" data-ui="label_catchup"></label>
+                <span id="liveRateChip" class="live-rate-chip" title="当前实时生效的保调播报倍速">1.00x</span>
+              </div>
+              <div>
+                <select id="catchupRate" class="catchup-select">
+                  <option value="1.0">1.00x</option>
+                  <option value="1.15">1.15x</option>
+                  <option value="1.25">1.25x</option>
+                  <option value="1.35" selected>1.35x</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="stat-tile">
+              <div class="stat-tile-top">
+                <span data-ui="stat_reconnects"></span>
+              </div>
+              <div>
+                <span id="reconnects" class="stat-figure">0</span>
+                <span class="stat-unit" data-ui="unit_times"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 模块 3: 双语实时监听字幕台 -->
+          <section id="subs" class="card">
+            <div class="subs-header">
+              <span class="subs-title-text" data-ui="subs_title"></span>
+              <div class="subs-controls">
+                <button type="button" id="subScrollLockBtn" class="small-btn scroll-lock-btn" hidden data-ui="subs_jump_bottom"></button>
+                <div class="font-size-group">
+                  <button type="button" id="subFontDecBtn" class="small-btn icon-only-btn" title="减小字幕字号 / Smaller font">A-</button>
+                  <button type="button" id="subFontIncBtn" class="small-btn icon-only-btn" title="增大字幕字号 / Larger font">A+</button>
+                </div>
+                <button type="button" id="clearSubsBtn" class="small-btn" data-ui="subs_clear"></button>
+              </div>
+            </div>
+            <div class="subs">
+              <div class="sub-pane">
+                <div class="sub-pane-header">
+                  <span data-ui="subs_source"></span>
+                  <span>CH 01 · IN</span>
+                </div>
+                <div id="srcText" class="sub-box" data-ui-empty="subs_empty_src" data-empty="等待输入音频…"></div>
+              </div>
+              <div class="sub-pane">
+                <div class="sub-pane-header">
+                  <span data-ui="subs_target"></span>
+                  <span class="sub-ch-out">CH 02 · OUT</span>
+                </div>
+                <div id="dstText" class="sub-box target-stream" data-ui-empty="subs_empty_dst" data-empty="同传译文将在此实时呈现…"></div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span class="footer-brand">Gemini Live</span>
+      <div id="healthMonitorBar" class="health-bar" aria-label="Connection Health Telemetry">
+        <div class="hm-group hm-health">
+          <span id="hmHealthBadge" class="hm-badge good" data-ui-dynamic="hm_good"></span>
+        </div>
+        <span class="hm-divider" aria-hidden="true"></span>
+        <div class="hm-group hm-rtt-live">
+          <span class="hm-label" data-ui-text="hm_live"></span>
+          <strong id="hmLiveRtt" class="hm-val">-- ms</strong>
+        </div>
+        <div class="hm-group hm-rtt-stats">
+          <span class="hm-stat"><span class="hm-label" data-ui-text="hm_avg"></span> <span id="hmAvgRtt" class="hm-val">--</span></span>
+          <span class="hm-sep" aria-hidden="true">/</span>
+          <span class="hm-stat"><span class="hm-label" data-ui-text="hm_min"></span> <span id="hmMinRtt" class="hm-val">--</span></span>
+          <span class="hm-sep" aria-hidden="true">/</span>
+          <span class="hm-stat"><span class="hm-label" data-ui-text="hm_max"></span> <span id="hmMaxRtt" class="hm-val">--</span></span>
+        </div>
+        <span class="hm-divider" aria-hidden="true"></span>
+        <div class="hm-group hm-load">
+          <span class="hm-label" data-ui-text="hm_load"></span>
+          <span id="hmRouteLoad" class="hm-load-list">--</span>
+        </div>
+        <div class="hm-group hm-traffic">
+          <span class="hm-label" data-ui-text="hm_traffic"></span>
+          <span id="hmTraffic" class="hm-val">↑0 KB · ↓0 KB</span>
+        </div>
+      </div>
+      <a href="admin.html" data-ui="link_admin"></a>
+    </footer>
+
+    <!-- 多角色音色快捷键自定义弹窗 -->
+    <dialog id="multiVoiceModal" class="mv-modal" aria-labelledby="mvModalTitle">
+      <div class="mv-modal-head">
+        <span id="mvModalTitle" class="mv-modal-title">自定义多角色音色快捷键</span>
+        <button type="button" id="mvModalCloseBtn" class="small-btn mv-close-btn" aria-label="关闭">✕</button>
+      </div>
+      <div id="mvSlotList" class="mv-slot-list"></div>
+      <p id="mvModalHint" class="mv-modal-hint" role="alert" aria-live="polite"></p>
+      <div class="mv-modal-actions">
+        <button type="button" id="mvAddSlotBtn" class="small-btn">+ 添加角色</button>
+        <button type="button" id="mvResetSlotsBtn" class="small-btn">恢复默认</button>
+        <button type="button" id="mvDoneBtn" class="primary">完成</button>
+      </div>
+    </dialog>
+  </main>
+
+  <script src="ui-cms.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

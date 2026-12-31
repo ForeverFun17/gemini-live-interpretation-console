@@ -1,0 +1,19 @@
+{
+  "name": "gemini-live-interpretation-console",
+  "version": "1.0.0",
+  "description": "Zero-build Cloudflare Pages real-time simultaneous interpretation console powered by Gemini Live.",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "check": "node --check public/_worker.js && node --check public/app.js && node --check public/capture-worklet.js && node --check public/playback-worklet.js && node --check public/ui-cms.js && node -e \"const fs=require('fs'),vm=require('vm');const h=fs.readFileSync('public/admin.html','utf8');const blocks=[...h.matchAll(/<script(?:\\s[^>]*)?>([\\s\\S]*?)<\\/script>/gi)];if(!blocks.length)throw new Error('No inline script in admin.html');blocks.forEach((m,i)=>new vm.Script(m[1],{filename:'public/admin.html#script-'+i}));console.log('admin.html inline scripts OK:',blocks.length);\" && python -c \"import pathlib; compile(pathlib.Path('scripts/pack.py').read_text(encoding='utf-8'), 'scripts/pack.py', 'exec'); print('scripts/pack.py syntax OK')\"",
+    "test:dsp": "node direct_lab/stress_dsp/test_worklets.mjs",
+    "test:regression": "node direct_lab/stress_fluency/verify_phase2_regression.mjs",
+    "test:multirole": "node direct_lab/stress_fluency/stress_multirole.mjs",
+    "test:worker": "node direct_lab/stress_voice/verify_worker_hardened.mjs",
+    "test": "npm run test:dsp && npm run test:regression && npm run test:multirole && npm run test:worker",
+    "pack": "python scripts/pack.py"
+  }
+}

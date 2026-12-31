@@ -1,0 +1,25 @@
+# Private local folders & packaged archives
+#舞台剧#/
+*.zip
+dist/
+
+# Local lab caches and audio fixtures/results
+direct_lab/cf_pure_lab/
+direct_lab/stress_voice/results/*.wav
+direct_lab/stress_voice/stimuli/*.wav
+
+# Python
+__pycache__/
+*.pyc
+
+# Environment & secrets
+.env
+.env.*
+
+# Node
+node_modules/
+
+# OS & logs
+.DS_Store
+Thumbs.db
+*.log
